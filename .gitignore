@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# data + checkpoints
+data/
+runs/
+checkpoints/
+*.bin
+*.pt
+*.ckpt
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# eval / run artifacts (local-only)
+results/
+*.log
+*.csv
+*.jsonl

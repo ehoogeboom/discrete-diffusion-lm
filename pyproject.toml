@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "discrete-diffusion-lm"
+version = "0.1.0"
+description = "Unofficial PyTorch reimplementation of D-MMD (Hoogeboom et al., 2026); few-step distillation of masked discrete diffusion LMs on OpenWebText."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Emiel Hoogeboom" }]
+keywords = ["language-model", "diffusion", "discrete-diffusion", "openwebtext", "transformer"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+    "tiktoken>=0.6",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+data = [
+    "datasets>=2.18",
+]
+eval = [
+    "gradient-moment[huggingface] @ git+https://github.com/ehoogeboom/gradient-moment.git",
+]
+wandb = [
+    "wandb>=0.17",
+]
+test = [
+    "pytest>=7",
+]
+dev = [
+    "discrete-diffusion-lm[test,data,wandb]",
+]
+
+[project.urls]
+Repository = "https://github.com/ehoogeboom/discrete-diffusion-lm"
+
+[project.scripts]
+ddlm-train = "discrete_diffusion_lm.train:main"
+ddlm-sample = "discrete_diffusion_lm.sample:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/discrete_diffusion_lm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
